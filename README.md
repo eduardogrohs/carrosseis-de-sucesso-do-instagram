@@ -1,1 +1,30 @@
 # carrosseis-de-sucesso-do-instagram
+
+Carrosséis e artes do Instagram do Dr. Eduardo Gröhs (@dreduardogrohs), com o código que gera as imagens.
+
+## Conteúdo
+
+- `entregas/CARROSSEL_10_REMEDIOS/`: "10 remédios que podem derrubar a ereção", 7 slides 1080×1350 (PNG, e JPG para publicar em `jpg/`) e `legenda.txt`.
+- `entregas/ARTE_NUMEROS_40+/`: "Os números do homem 40+", imagem 1080×1920, vídeo de 10 s sem som e `legenda.txt`.
+- `gerador/`: `build.py` monta o HTML com os textos e o layout; `shot.js` tira as imagens PNG.
+
+## Gerar de novo
+
+Requer Python 3, Node.js e Playwright com Chromium.
+
+1. Coloque o retrato em `gerador/foto/retrato.jpg` (900×1600; não fica no repositório).
+2. Rode:
+
+```sh
+cd gerador
+npm install
+npm run build
+```
+
+Isso refaz os PNG. Os JPG e o vídeo são convertidos à parte, com ImageMagick e ffmpeg.
+
+## Estilo
+
+Fundo preto, título com número grande em Anton (vermelho e branco), tarja azul, texto em Montserrat, um slide "salva este post" no meio e o rosto só no slide final.
+
+Conteúdo educativo. Não substitui uma avaliação médica individualizada.

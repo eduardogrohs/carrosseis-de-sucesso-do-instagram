@@ -1,0 +1,6 @@
+node_modules/
+gerador/i.html
+# Retrato original: não publicar no repositório
+gerador/foto/
+*.zip
+.env*

@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+process.cwd()+'/i.html');await p.evaluate(()=>document.fonts.ready);
+const c='../entregas/CARROSSEL_10_REMEDIOS/',r='../entregas/ARTE_NUMEROS_40+/';const s=await p.$$('.s');for(let i=0;i<s.length;i++){await s[i].screenshot({path:i<7?`${c}slide_${i+1}.png`:r+'arte_1080x1920.png'});
+console.log(i+1,await s[i].evaluate(e=>[e.scrollHeight,[...e.querySelectorAll('.it')].map(x=>Math.round(x.getBoundingClientRect().bottom-e.getBoundingClientRect().top)).pop()]))}await b.close()})()
