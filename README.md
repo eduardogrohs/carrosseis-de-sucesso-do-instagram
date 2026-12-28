@@ -5,6 +5,7 @@ Carrosséis e artes do Instagram do Dr. Eduardo Gröhs (@dreduardogrohs), com o 
 ## Conteúdo
 
 - `entregas/CARROSSEL_10_REMEDIOS/`: "10 remédios que podem derrubar a ereção", 7 slides 1080×1350 (PNG, e JPG para publicar em `jpg/`) e `legenda.txt`.
+- `entregas/CARROSSEL_8_NUMEROS/`: "8 números que todo homem 40+ precisa saber", 7 slides e legenda (gerado por `gerador/numeros.py` e `numeros.js`).
 - `entregas/ARTE_NUMEROS_40+/`: "Os números do homem 40+", imagem 1080×1920, vídeo de 10 s sem som e `legenda.txt`.
 - `gerador/`: `build.py` monta o HTML com os textos e o layout; `shot.js` tira as imagens PNG.
 

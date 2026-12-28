@@ -1,0 +1,3 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});await p.goto('file://'+__dirname+'/numeros.html');await p.evaluate(()=>document.fonts.ready);
+const d=__dirname+'/../entregas/CARROSSEL_8_NUMEROS/';fs.mkdirSync(d+'jpg',{recursive:true});const s=await p.$$('.s');for(let i=0;i<s.length;i++){await s[i].screenshot({path:`${d}slide_${i+1}.png`});await s[i].screenshot({path:`${d}jpg/slide_${i+1}.jpg`,type:'jpeg',quality:94});
+console.log(i+1,await s[i].evaluate(e=>[e.scrollWidth,e.querySelector('.c')?.offsetHeight]))}await b.close()})()
