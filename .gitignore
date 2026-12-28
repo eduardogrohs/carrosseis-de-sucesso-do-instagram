@@ -5,3 +5,4 @@ gerador/foto/
 *.zip
 .env*
 gerador/numeros.html
+gerador/decadas.html
