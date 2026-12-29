@@ -1,0 +1,76 @@
+<!doctype html><meta charset=utf8>
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#000;overflow:hidden;color:#fff;position:relative}
+canvas{position:absolute;inset:0}
+#cap{position:absolute;left:70px;right:70px;top:230px;text-align:center;font:400 104px/1.28 Anton;text-transform:uppercase;text-shadow:0 4px 24px #000}
+#cap b{font-weight:400;color:#ff2a2f}#cap i{font-style:normal;background:#0b63ce;padding:0 22px 6px}
+.l{position:absolute;font:700 38px Mont;background:#fff;color:#000;border-radius:40px;padding:10px 26px;white-space:nowrap;transform:translate(0,-50%)}
+.l:before{content:"";position:absolute;top:50%;right:100%;width:var(--w);height:4px;background:#fff}
+#end{position:absolute;inset:0;background:#000;text-align:center;padding-top:640px}
+#end .a{font:400 118px/1.3 Anton;text-transform:uppercase}#end .a b{font-weight:400;color:#ff2a2f}
+#end p{font:700 40px/1.6 Mont;margin-top:70px}#end small{font:700 30px Mont;color:#bbb}
+#ob{position:absolute;left:56px;bottom:360px;width:230px;font:700 26px/1.35 Mont;color:#b8b8b8;text-shadow:0 0 8px #000}#gr{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(#05070d 0,#05070d 62%,transparent)}
+</style><canvas id=c width=1080 height=1920></canvas><div id=gr></div><div id=cap></div><div id=labs></div><div id=ob>Ilustração simplificada, fora de escala</div>
+<div id=end><div class=a>Jato fraco<br><b>tem mais de<br>uma causa.</b><br>Vale examinar.</div><p>Dr. Eduardo Gröhs · Urologista</p><small>CRM-RS 23362 | RQE 15244 · @dreduardogrohs</small></div>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three';
+const R=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});R.setSize(1080,1920,false);
+R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
+const S=new T.Scene();S.background=new T.Color('#05070d');
+const cam=new T.PerspectiveCamera(30,1080/1920,.1,100);cam.setViewOffset(1080,1920,0,-330,1080,1920);
+S.add(new T.HemisphereLight('#cfe0ff','#301018',1.6));
+const k=new T.DirectionalLight('#fff',3.2);k.position.set(4,7,9);k.castShadow=true;k.shadow.mapSize.set(2048,2048);Object.assign(k.shadow.camera,{left:-6,right:6,top:7,bottom:-7});k.shadow.bias=-.001;k.shadow.normalBias=.03;S.add(k);
+const rl=new T.PointLight('#1ea0ff',90);rl.position.set(-6,2,-3);S.add(rl);const rr=new T.PointLight('#ff2a2f',70);rr.position.set(6,-2,-3);S.add(rr);
+const M=(col,o={})=>new T.MeshPhysicalMaterial({color:col,roughness:.42,clearcoat:.5,clearcoatRoughness:.35,side:T.DoubleSide,...o});
+const mB=M('#d9727a'),mBc=M('#f3a3a5'),mP=M('#a8413f'),mPc=M('#d9775f'),mT=M('#c9888c'),mTc=M('#efb3b0'),mU=M('#ffc21a',{roughness:.15,emissive:'#8a5200',emissiveIntensity:.35}),mN=M('#f0a878');
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,x)=>a+(b-a)*x;
+const root=new T.Group();S.add(root);let dyn=new T.Group();root.add(dyn);
+// solido de revolucao cortado ao meio; contorno fechado [r,y]
+function half(p,ms,mc,par){const v=p.map(a=>new T.Vector2(Math.max(a[0],.0001),a[1]));
+ const g=new T.LatheGeometry([...v,v[0]],56,Math.PI/2,Math.PI),m=new T.Mesh(g,ms);m.castShadow=m.receiveShadow=true;par.add(m);
+ const sg=new T.ShapeGeometry(new T.Shape(v));for(const s of[1,-1]){const q=new T.Mesh(sg,mc);if(s<0)q.rotation.y=Math.PI;q.receiveShadow=true;par.add(q)}}
+const sph=new T.SphereGeometry(1,20,14),N=230,drops=new T.InstancedMesh(sph,mU,N);drops.frustumCulled=false;root.add(drops);
+const nod=[[.62,.42,.27],[.72,-.25,.33],[.5,-.68,.2],[1.05,.2,.24],[.98,-.62,.17],[.5,.0,.17]];
+const G=t=>ss(7.6,11.6,t)*(1-ss(99,100,t)),FL=t=>mix(1,.26,G(t));
+const DT=1/120,INT=[0];for(let i=1;i<120*40;i++)INT[i]=INT[i-1]+DT*mix(3.6,1.35,G(i*DT));
+const CK=[[0,13.5,-2.2,.6,.14],[2.6,20,.1,.4,.1],[5,19,.1,-.4,.12],[7.4,13,-.3,-.4,.14],[11.8,12,-.3,.42,.16],[14.6,15,-2.2,.55,.12],[17.2,18.5,1,-.42,.2],[21.2,20.5,.1,.42,.1],[26,20,.1,.15,.1]];
+const camAt=t=>{let i=0;while(i<CK.length-2&&t>CK[i+1][0])i++;const a=CK[i],b=CK[i+1],u=ss(a[0],b[0],t);return a.map((x,j)=>mix(x,b[j],u))};
+const caps=[[0,2.7,'Seu jato está<br><b>mais fraco?</b>'],[2.7,5,'A urina desce<br><i>da bexiga</i>'],[5,7.4,'e passa por dentro<br><b>da próstata.</b>'],[7.4,10,'Com a idade,<br>ela costuma <b>crescer</b>'],[10,12.4,'e pode<br><b>apertar o canal.</b>'],[12.4,15,'Canal apertado,<br><i>jato fraco.</i>'],[15,18,'A bexiga precisa<br><b>fazer mais força.</b>'],[18,20,'Então é câncer?'],[20,23,'O crescimento <i>benigno</i><br>não é câncer.']];
+const labs=[['Bexiga',.95,()=>pos.by+1.3,2.9,5.1,60],['Próstata',0,()=>-.15,5.2,9.4,60],['Canal da urina',.25,()=>-pos.H-.75,3.4,7.2,120]],pos={};
+labs.forEach(l=>{const d=document.createElement('div');d.className='l';d.textContent=l[0];d.style.setProperty('--w',l[5]+'px');document.getElementById('labs').append(d);l.d=d});
+window.DUR=26;
+window.draw=t=>{
+ const g=G(t),H=mix(.95,1.3,g),RR=mix(1.05,1.85,g),c0=.21,cm=mix(.21,.062,g);
+ dyn.traverse(o=>o.geometry&&o.geometry!==sph&&o.geometry.dispose());root.remove(dyn);dyn=new T.Group();root.add(dyn);
+ const cr=y=>{const u=clamp(1-Math.abs(y)/H);return mix(c0,cm,ss(0,.45,u))};
+ // prostata
+ let p=[];for(let i=0;i<=40;i++){const y=-H+2*H*i/40;p.push([cr(y),y])}for(let i=40;i>=0;i--){const y=-H+2*H*i/40;p.push([cr(y)+.1+(RR-.3)*Math.pow(Math.max(0,1-(y/H)**2),.55),y])}
+ half(p,mP,mPc,dyn);
+ for(const[x,y,r]of nod)for(const s of[1,-1]){const m=new T.Mesh(sph,mN),q=r*g*(s>0?1:.88);if(q<.02)continue;m.scale.set(q,q*1.05,q*.35);m.position.set(s*x*mix(.75,1.02,g),y*(s>0?1:-.85)*1.05,0);m.castShadow=m.receiveShadow=true;dyn.add(m)}
+ // bexiga
+ const push=ss(15,15.6,t)*(1-ss(17.8,18.4,t)),sq=1-.055*push*(.5+.5*Math.sin((t-15)*7)),wall=mix(.17,.34,ss(10,16.5,t));
+ const bl=new T.Group();bl.position.y=H;bl.scale.set(sq,sq,sq);dyn.add(bl);
+ const inn=[],out=[];for(let i=0;i<=44;i++){const a=i/44,ph=a*Math.PI;const y=1.95-1.75*Math.cos(ph),r=1.72*Math.sin(ph)*(1-.12*Math.cos(ph)*-1);inn.push([Math.max(i<22?c0:0,r),i==0?0:y]);out.push([Math.max(i<22?c0+wall:0,r+wall*Math.sin(ph)),i==0?0:y-wall*Math.cos(ph)*(i>22?1:.6)])}
+ half([...inn,...out.reverse()],mB,mBc,bl);
+ const lev=mix(3.2,2.3,clamp(t/23)),lq=[[0,0],...inn.filter(q=>q[1]<lev).map(q=>[q[0]*.985,q[1]]),];const last=lq.at(-1);lq.push([last[0],lev],[0,lev]);
+ half(lq,mU,mU,bl);pos.by=H;pos.H=H;pos.R=RR;
+ // canal
+ const L=2.1,t0=-H,t1=-H-L;half([[c0,t1],[c0,t0],[c0+.13,t0],[c0+.13,t1]],mT,mTc,dyn);
+ const cl=[];for(let i=0;i<=50;i++){const y=t1+(H-t1)*i/50;cl.push(new T.Vector2(cr(Math.max(y,-H))*.86*(y<-H?mix(1,.5,g):1),y))}
+ const cm2=new T.Mesh(new T.LatheGeometry(cl,28),mU);dyn.add(cm2);
+ // jato: gotas
+ const o=new T.Object3D(),f=FL(t),I=INT[Math.round(t/DT)];
+ for(let i=0;i<N;i++){const h=n=>{const x=Math.sin(i*n)*43758.5453;return x-Math.floor(x)};const path=5,u=((h(12.98)*path+I)%path),y=t1+.1-u,on=h(78.23)<f,a=h(37.7)*6.283,sp=(.2+.07*u)*mix(1,.55,g)*Math.sqrt(h(9.1));
+  const s=on?mix(.05,.115,h(5.3))*mix(1,.85,g):0;o.position.set(Math.cos(a)*sp,y,Math.sin(a)*sp);o.scale.set(s,s*mix(2.3,1.25,g),s);o.updateMatrix();drops.setMatrixAt(i,o.matrix)}
+ drops.instanceMatrix.needsUpdate=true;
+ const[,d,ty,az,el]=camAt(t);cam.position.set(Math.sin(az)*Math.cos(el)*d,ty+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d);cam.lookAt(0,ty,0);cam.updateMatrixWorld();
+ R.render(S,cam);
+ const C=caps.find(x=>t>=x[0]&&t<x[1]),e=document.getElementById('cap');e.innerHTML=C?C[2]:'';if(C){const u=ss(0,.18,t-C[0]);e.style.opacity=t<.05?1:mix(.2,1,u);e.style.transform=`scale(${mix(1.12,1,C[0]?u:1)})`}
+ for(const l of labs){const v=new T.Vector3(l[0]=='Próstata'?RR*.7:l[1],l[2](),0).project(cam),x=(v.x+1)*540+l[5],y=(1-v.y)*960;l.d.style.left=x+'px';l.d.style.top=y+'px';l.d.style.opacity=ss(l[3],l[3]+.3,t)*(1-ss(l[4]-.3,l[4],t))}
+ const E=document.getElementById('end');E.style.opacity=ss(23,23.35,t);
+};
+await document.fonts.load('100px Anton');await document.fonts.load('700 30px Mont');draw(0);window.ready=1;
+</script>

@@ -8,6 +8,7 @@ Carrosséis e artes do Instagram do Dr. Eduardo Gröhs (@dreduardogrohs), com o 
 - `entregas/CARROSSEL_8_NUMEROS/`: "8 números que todo homem 40+ precisa saber", 7 slides e legenda (gerado por `gerador/numeros.py` e `numeros.js`).
 - `entregas/CARROSSEL_ERECAO_POR_IDADE/`: "Sua ereção aos 20, 30, 40, 50 e 60+", 8 slides e legenda (gerado por `gerador/decadas.py` e `decadas.js`; usa também `gerador/foto/perfil.jpg`).
 - `entregas/ARTE_NUMEROS_40+/`: "Os números do homem 40+", imagem 1080×1920, vídeo de 10 s sem som e `legenda.txt`.
+- `entregas/TESTE_3D_JATO_FRACO/`: teste de vídeo 3D feito por código, "Seu jato está mais fraco?", 26 s, com efeitos sonoros e sem voz (gerado por `gerador/3d/`: `npm install && npm run build`, requer Playwright e ffmpeg).
 - `gerador/`: `build.py` monta o HTML com os textos e o layout; `shot.js` tira as imagens PNG.
 
 ## Gerar de novo

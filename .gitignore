@@ -6,3 +6,5 @@ gerador/foto/
 .env*
 gerador/numeros.html
 gerador/decadas.html
+gerador/3d/fr/
+gerador/3d/*.mp4

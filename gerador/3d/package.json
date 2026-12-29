@@ -1,0 +1,8 @@
+{
+  "name": "teste-3d",
+  "private": true,
+  "scripts": {
+    "build": "node shot.js full && ffmpeg -y -framerate 30 -i fr/%04d.jpg -i som.m4a -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -shortest video.mp4"
+  },
+  "dependencies": { "three": "0.188.0", "@fontsource/anton": "5.3.1", "@fontsource/montserrat": "5.3.1" }
+}
