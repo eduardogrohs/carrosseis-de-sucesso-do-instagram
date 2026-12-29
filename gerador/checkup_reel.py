@@ -1,0 +1,8 @@
+"""Reel vertical 1080x1920 do "Check-up 2027": um quadro inteiro e um destaque por linha."""
+s=open('checkup.py').read(); exec(s)
+css+='''.s{height:1920px!important}.row{display:flex;margin-bottom:20px;background:#161616;border-radius:22px;overflow:hidden;min-height:214px;outline:0 solid #fff}
+body[data-h="0"] .r0,body[data-h="1"] .r1,body[data-h="2"] .r2,body[data-h="3"] .r3{outline:7px solid #fff;background:#2b2b2b}'''
+r=''.join(f'<div class="row r{i}"><div class="a" style="width:200px;flex:none;display:flex;align-items:center;justify-content:center;font-size:96px;background:{c};color:{f}">{a}</div><div style="flex:1;padding:18px 26px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:36px;font-weight:600;line-height:1.27">{t}</div><div style="font-size:31px;color:#cfcfcf;line-height:1.3;margin-top:8px">{u}</div></div></div>' for i,(a,c,f,t,u) in enumerate(rows))
+h=f'''<div class="s"><div class="c" style="padding:236px 80px 0"><div class="a" style="font-size:152px;line-height:1.24;white-space:nowrap">Check-up <span class="r">2027</span></div><div style="font-size:42px;font-weight:800;margin-bottom:34px">O que o homem 40+ precisa marcar</div>{r}
+<div style="display:flex;align-items:center;gap:34px;margin:38px 13px 0"><div class="pf"></div><div><div class="a" style="font-size:54px;line-height:1.3;white-space:nowrap"><span class="r">Salva</span> e manda para um amigo</div><div style="font-size:30px;font-weight:700;margin-top:6px">@dreduardogrohs</div><div style="font-size:21px;color:#bbb;margin-top:4px">Dr. Eduardo Gröhs · Urologista<br>CRM-RS 23362 | RQE 15244</div></div></div></div></div>'''
+open('checkup.html','w').write('<!doctype html><meta charset=utf8><style>'+css+'</style><body>'+h)
