@@ -6,3 +6,4 @@ gerador/foto/
 .env*
 gerador/numeros.html
 gerador/decadas.html
+gerador/checkup.html
