@@ -6,6 +6,7 @@ Carrosséis e artes do Instagram do Dr. Eduardo Gröhs (@dreduardogrohs), com o 
 
 - `entregas/CARROSSEL_10_REMEDIOS/`: "10 remédios que podem derrubar a ereção", 7 slides 1080×1350 (PNG, e JPG para publicar em `jpg/`) e `legenda.txt`.
 - `entregas/CARROSSEL_8_NUMEROS/`: "8 números que todo homem 40+ precisa saber", 7 slides e legenda (gerado por `gerador/numeros.py` e `numeros.js`).
+- `entregas/REEL_TESTOSTERONA_BAIXA/`: Reel "10 sinais que podem ser testosterona baixa" e legendas (gerado por `gerador/testo_reel.py` e `testo_reel.js`).
 - `entregas/CARROSSEL_ESTIMULANTE_NATURAL/`: "Alerta: estimulante natural", 8 slides e legenda (gerado por `gerador/natural.py` e `natural.js`; capa provisória).
 - `entregas/ARTE_CHECKUP_2027/`: arte única "Check-up 2027" e legenda (gerada por `gerador/checkup.py` e `checkup.js`).
 - `entregas/CARROSSEL_ERECAO_POR_IDADE/`: "Sua ereção aos 20, 30, 40, 50 e 60+", 8 slides e legenda (gerado por `gerador/decadas.py` e `decadas.js`; usa também `gerador/foto/perfil.jpg`).
